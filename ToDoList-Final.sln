@@ -1,0 +1,16 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ToDoList-Final", "ToDoList-Final\ToDoList-Final.csproj", "{277BB064-CFC7-405D-B4BF-731B31C37B68}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{277BB064-CFC7-405D-B4BF-731B31C37B68}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{277BB064-CFC7-405D-B4BF-731B31C37B68}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{277BB064-CFC7-405D-B4BF-731B31C37B68}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{277BB064-CFC7-405D-B4BF-731B31C37B68}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

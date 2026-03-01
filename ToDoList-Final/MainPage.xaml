@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ToDoList_Final.MainPage"
+             Title="To Do List">
+
+    <StackLayout Padding="12" Spacing="10">
+
+        <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="8">
+            <Entry
+                Grid.Row="0"
+                x:Name="EnterTitle"
+                Placeholder="Enter Title of Task"
+                Keyboard="Text" />
+
+            <Entry
+                Grid.Row="1"
+                x:Name="EnterDeets"
+                Placeholder="Enter Details"
+                Keyboard="Text" />
+
+            <Button
+                Grid.Row="2"
+                x:Name="addbtn"
+                Clicked="Addbtn_OnClicked"
+                TextColor="Black"
+                BackgroundColor="Pink"
+                Text="Add Task" />
+        </Grid>
+
+        <ListView x:Name="TodoListView"
+                  ItemsSource="{Binding items}"
+                  HasUnevenRows="True">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <Grid ColumnDefinitions="Auto,*,Auto,Auto"
+                              RowDefinitions="Auto,Auto"
+                              Padding="8,10"
+                              ColumnSpacing="10">
+
+                            <CheckBox Grid.Column="0"
+                                      Grid.RowSpan="2"
+                                      IsChecked="{Binding isComplete}"
+                                      VerticalOptions="Center" />
+
+                            <Label Grid.Column="1"
+                                   Grid.Row="0"
+                                   Text="{Binding title}"
+                                   FontSize="16"
+                                   FontAttributes="Bold">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label"
+                                                 Binding="{Binding isComplete}"
+                                                 Value="True">
+                                        <Setter Property="TextDecorations" Value="Strikethrough" />
+                                        <Setter Property="TextColor" Value="Gray" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+
+                            <Label Grid.Column="1"
+                                   Grid.Row="1"
+                                   Text="{Binding deets}"
+                                   FontSize="13"
+                                   TextColor="Gray" />
+
+                            <Button Grid.Column="2"
+                                    Grid.RowSpan="2"
+                                    Text="✏️"
+                                    FontSize="16"
+                                    BackgroundColor="Transparent"
+                                    Clicked="editbtn_OnClicked"
+                                    CommandParameter="{Binding .}"
+                                    VerticalOptions="Center" />
+
+                            <Button Grid.Column="3"
+                                    Grid.RowSpan="2"
+                                    Text="🗑️"
+                                    FontSize="16"
+                                    BackgroundColor="Transparent"
+                                    Clicked="deletebtn_OnClicked"
+                                    CommandParameter="{Binding .}"
+                                    VerticalOptions="Center" />
+                        </Grid>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+    </StackLayout>
+
+</ContentPage>
